@@ -1,6 +1,8 @@
 # AtomSD: Subgroup Discovery @ Arbitrary Support Thresholds
 This is the official repository of the NeurIPS 2026 paper **"Optimal Subgroup Discovery at Every Support Threshold"**. 
 
+🌐 **[Project page & interactive demo](https://ylincen.github.io/AtomSD/)** · 📄 **[Paper (arXiv:2611.03053)](https://arxiv.org/abs/2611.03053)**
+
 Note on naming: the method is called **AtomSD** in the paper. In the code, configuration files, and result files it sometimes appears as `cdtree` / `CDTree`, after the conditional density tree it builds on.
 
 ## 🔥 Fast reproduction of main empirical results at [reproduce_results.ipynb](reproduce_results.ipynb)
@@ -63,6 +65,14 @@ The scripts under [`figures/`](figures/) write to `figures/output/`.
 - **Figure 1** (ranking error of support-weighted KL on synthetic data, Appendix C.1): `python figures/make_fig1_ranking_flip.py`. Self-contained; needs no experiment outputs.
 - **Figure 5** (critical-difference diagrams, Appendix C.5): run `reproduce_results.ipynb` first (it writes `results/Experiment3/result_exp3_*_raw.csv`), then `python figures/make_fig5_cd_diagrams.py`.
 - **Figure 3** (bootstrap stability of KL estimates, Appendix C.2): `python figures/make_fig3_bootstrap.py`. Requires the raw per-fold subgroup files of Experiment 1 under `results/Experiment1/results/<method>/subgroup_ids/`, i.e. `shell/run_exp1.sh` must have been run first.
+
+## Interactive demo (project page)
+The page in [`docs/`](docs/) is a static site served by GitHub Pages; its data lives in `docs/data/*.json`. To rebuild the data for Toxicity and Energy over a fine grid of support thresholds:
+1. Put the raw Experiment 1 output (`subgroup_ids/`, `subgroup_rules/`, `subgroup_scores/` per method) in place and run Experiments 3 and 2: `REUSE_EXP1_DIR=<path to results/Experiment1/results> bash demo/run_server.sh` (or `bash demo/run_exp2_only.sh <dataset>` for Experiment 2 alone). Outputs go to `demo_runs/`.
+2. Export the page data and check it against the committed results: `python demo/build_demo_data.py --datasets toxicity energy`.
+3. Optionally regenerate the link-preview image: `python demo/make_preview.py`.
+
+To preview locally: `python -m http.server 8765 --directory docs`, then open http://localhost:8765. The page self-hosts Plotly (MIT) and the IBM Plex fonts (SIL Open Font License); see `docs/vendor/`.
 
 ## Datasets
 The 19 benchmark datasets used in the paper are provided as CSV files under [`dataset/`](dataset/) (last column = target). They are public regression benchmarks commonly used in the subgroup discovery literature, mostly from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/); see Table 2 of the paper for a summary. The copyright of each dataset remains with its original provider.
